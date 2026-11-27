@@ -721,7 +721,27 @@
   font-size:34px;font-weight:600;color:var(--cert-dark);
 }
 
+/* Revisão das questões erradas (resultado do simulado) */
+.quiz-review-hint{font-size:13px;color:var(--clay);line-height:1.5;margin:-4px 0 18px}
+.quiz-review-empty{font-size:14px;color:#5a7d4a;font-weight:600}
+.quiz-review-item{box-shadow:none;padding:24px 28px;margin-bottom:14px}
+.quiz-review-item:last-child{margin-bottom:0}
+.quiz-review-item .quiz-q-text{font-size:18px;margin-bottom:16px}
+.quiz-review-item .quiz-options{margin-bottom:0}
+.quiz-review-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;font-weight:700;color:var(--cert-bronze);
+}
+.quiz-review-unanswered{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:#a93b3b;border:1px solid #a93b3b;
+  padding:2px 8px;border-radius:99px;
+}
+
 @media (max-width:768px){
+  .quiz-review-item{padding:18px 16px}
+  .quiz-review-item .quiz-q-text{font-size:16px}
   .quiz-hero{padding:40px 24px 80px}
   .quiz-main{padding:0 18px}
   .quiz-panel,.quiz-question{padding:22px 20px}

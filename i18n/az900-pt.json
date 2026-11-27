@@ -487,6 +487,11 @@
     "results_by_domain": "Acertos por domínio",
     "results_review": "Revisar questões",
     "results_retry": "Tentar novamente",
+    "results_wrong_title": "Questões erradas",
+    "results_wrong_hint": "Revise cada erro: sua resposta, a correta, a explicação e o link de estudo.",
+    "results_no_wrong": "Nenhum erro neste simulado. Parabéns!",
+    "results_not_answered": "Não respondida",
+    "results_study_link": "Estudar no Microsoft Learn",
 
     "no_questions": "Sem questões para o filtro selecionado.",
     "domain_pill_d1": "D1",

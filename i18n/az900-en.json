@@ -487,6 +487,11 @@
     "results_by_domain": "Correct answers by domain",
     "results_review": "Review questions",
     "results_retry": "Try again",
+    "results_wrong_title": "Incorrect answers",
+    "results_wrong_hint": "Review each miss: your answer, the correct one, the explanation and the study link.",
+    "results_no_wrong": "No mistakes in this simulation. Well done!",
+    "results_not_answered": "Not answered",
+    "results_study_link": "Study on Microsoft Learn",
 
     "no_questions": "No questions for the selected filter.",
     "domain_pill_d1": "D1",

@@ -20,6 +20,7 @@ let answers = {};         // { qid: { selected: [], correct: bool } }
 let examStartTime = null;
 let examEndTime = null;
 let timerInterval = null;
+let lastResult = null;    // resultado do último simulado (para re-render ao trocar idioma)
 let progress = { answered: {}, correct: 0, total_attempts: 0 };
 
 // ============ STORAGE ============
@@ -326,8 +327,60 @@ function finishExam() {
   const elapsedSec = Math.floor((elapsedMs % 60000) / 1000);
   const elapsedTxt = `${elapsedMin}m ${elapsedSec}s`;
 
-  // Render results
+  // Questões erradas ou não respondidas (na ordem do simulado)
+  const wrong = currentSet
+    .map((q, i) => ({ q, num: i + 1, selected: answers[q.id]?.selected || [] }))
+    .filter(({ q }) => !answers[q.id]?.correct);
+
+  lastResult = { total, correctCount, pct, passed, byDomain, elapsedTxt, wrong };
+
   document.getElementById('quiz-active').style.display = 'none';
+  renderResults();
+}
+
+function renderWrongReview(wrong) {
+  if (wrong.length === 0) {
+    return `<p class="quiz-review-empty">${t('quiz.results_no_wrong', 'Nenhum erro neste simulado. Parabéns!')}</p>`;
+  }
+  const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+  return wrong.map(({ q, num, selected }) => {
+    const isTF = q.type === 'tf';
+    const options = getOptions(q).map((opt, i) => {
+      const cls = q.correct.includes(i) ? 'correct' : (selected.includes(i) ? 'incorrect' : '');
+      return `
+        <div class="quiz-option locked ${cls}">
+          <span class="quiz-option-letter">${isTF ? '' : letters[i] + '.'}</span>
+          <span class="quiz-option-text">${opt}</span>
+        </div>`;
+    }).join('');
+    const notAnswered = selected.length === 0
+      ? `<span class="quiz-review-unanswered">${t('quiz.results_not_answered', 'Não respondida')}</span>`
+      : '';
+    const refLink = q.reference
+      ? `<div class="quiz-feedback-ref"><a href="${q.reference}" target="_blank" rel="noopener">${t('quiz.results_study_link', 'Estudar no Microsoft Learn')} →</a></div>`
+      : '';
+    return `
+      <div class="quiz-question quiz-review-item">
+        <div class="quiz-q-meta">
+          <span class="quiz-review-num">#${num}</span>
+          <span class="quiz-q-domain ${q.domain}">${t(`quiz.domain_pill_${q.domain}`, q.domain.toUpperCase())}</span>
+          ${notAnswered}
+        </div>
+        <div class="quiz-q-text">${getQuestionText(q)}</div>
+        <div class="quiz-options">${options}</div>
+        <div class="quiz-feedback incorrect">
+          <div class="quiz-feedback-title">${t('quiz.explanation', 'Explicação')}</div>
+          <div class="quiz-feedback-text">${getExplanation(q)}</div>
+          ${refLink}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderResults() {
+  if (!lastResult) return;
+  const { total, correctCount, pct, passed, byDomain, elapsedTxt, wrong } = lastResult;
+
   const resultsEl = document.getElementById('quiz-results');
   resultsEl.style.display = 'block';
   resultsEl.innerHTML = `
@@ -367,6 +420,12 @@ function finishExam() {
         <button class="quiz-btn quiz-btn-secondary" id="btn-back-setup">${t('quiz.restart', 'Voltar')}</button>
         <button class="quiz-btn quiz-btn-primary" id="btn-retry">${t('quiz.results_retry', 'Tentar novamente')}</button>
       </div>
+    </div>
+
+    <div class="quiz-panel quiz-review">
+      <div class="quiz-panel-title">${t('quiz.results_wrong_title', 'Questões erradas')} (${wrong.length})</div>
+      ${wrong.length ? `<p class="quiz-review-hint">${t('quiz.results_wrong_hint', '')}</p>` : ''}
+      ${renderWrongReview(wrong)}
     </div>
   `;
 
@@ -446,6 +505,8 @@ export async function initQuiz(options = {}) {
       if (active && active.style.display !== 'none' && currentSet[currentIdx]) {
         renderQuestion();
       }
+      const results = document.getElementById('quiz-results');
+      if (results && results.style.display !== 'none') renderResults();
       refreshStats();
       updateFilterCount();
     });
