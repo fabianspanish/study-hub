@@ -34,8 +34,22 @@
           <div class="quiz-stat-label" data-i18n="quiz.stats_rate">Taxa</div>
           <div class="quiz-stat-value" id="stat-rate">—<span class="pct">%</span></div>
         </div>
+        <button type="button" class="quiz-stat quiz-stat-link wrong" id="stat-card-wrong">
+          <div class="quiz-stat-label" data-i18n="quiz.stats_wrong">Erradas</div>
+          <div class="quiz-stat-value" id="stat-wrong">0</div>
+          <div class="quiz-stat-cta" data-i18n="quiz.stats_view">Ver questões →</div>
+        </button>
+        <button type="button" class="quiz-stat quiz-stat-link marked" id="stat-card-bookmarked">
+          <div class="quiz-stat-label" data-i18n="quiz.stats_bookmarked">Marcadas</div>
+          <div class="quiz-stat-value" id="stat-bookmarked">0</div>
+          <div class="quiz-stat-cta" data-i18n="quiz.stats_view">Ver questões →</div>
+        </button>
       </div>
+      <p class="quiz-sync" id="quiz-sync-status"></p>
     </section>
+
+    <!-- Lista de erradas / marcadas (aberta pelos cards acima) -->
+    <div id="quiz-list" style="display:none"></div>
 
     <!-- Modo + filtro -->
     <section class="quiz-panel">
@@ -55,6 +69,13 @@
               <div>
                 <div class="quiz-radio-title" data-i18n="quiz.mode_exam">Simulado</div>
                 <div class="quiz-radio-desc" data-i18n="quiz.mode_exam_desc">60 questões, 65 minutos.</div>
+              </div>
+            </label>
+            <label class="quiz-radio">
+              <input type="radio" name="quiz-mode" value="review">
+              <div>
+                <div class="quiz-radio-title"><span data-i18n="quiz.mode_review">Revisar erradas e marcadas</span> (<span id="quiz-review-count">0</span>)</div>
+                <div class="quiz-radio-desc" data-i18n="quiz.mode_review_desc">Modo estudo só com as questões que você errou ou marcou.</div>
               </div>
             </label>
           </div>

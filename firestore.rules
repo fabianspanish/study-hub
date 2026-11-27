@@ -26,6 +26,11 @@ service cloud.firestore {
       match /diary/{entryId} {
         allow read, write: if isSelf(uid);
       }
+
+      // Progresso dos quizzes (ex.: /quiz/az900): só o dono lê/escreve
+      match /quiz/{quizId} {
+        allow read, write: if isSelf(uid);
+      }
     }
 
     // ============ /allowlist/{email} ============
